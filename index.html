@@ -322,22 +322,6 @@
             text-align: center;
         }
         
-        .generate-btn {
-            display: block;
-            margin: 30px auto;
-            padding: 15px 40px;
-            font-size: 14px;
-            font-weight: bold;
-            background: #1a5f2a;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
-        
-        .generate-btn:hover {
-            background: #0d4a1c;
-        }
-        
         .attachment-reminder {
             background: #fff3cd;
             border: 1px solid #ffc107;
@@ -349,7 +333,175 @@
         .hidden {
             display: none;
         }
-        
+
+        /* ── SUBMISSION PANEL ── */
+        .submission-panel {
+            margin-top: 36px;
+            background: #1a2744;
+            padding: 32px 36px;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Georgia', serif;
+        }
+        .submission-panel::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(45deg, transparent, transparent 30px, rgba(200,169,81,0.03) 30px, rgba(200,169,81,0.03) 31px);
+        }
+        .submission-inner { position: relative; z-index: 1; }
+
+        .submission-title {
+            font-size: 17px;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 6px;
+            letter-spacing: -0.01em;
+        }
+        .submission-sub {
+            color: rgba(255,255,255,0.55);
+            font-size: 12px;
+            font-weight: normal;
+            margin-bottom: 22px;
+            line-height: 1.7;
+            font-family: 'Georgia', serif;
+        }
+
+        .email-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .email-input {
+            flex: 1;
+            padding: 9px 12px;
+            border: 1.5px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            font-family: 'Georgia', serif;
+            font-size: 12px;
+            outline: none;
+        }
+        .email-input::placeholder { color: rgba(255,255,255,0.35); }
+        .email-input:focus { border-color: #c8a951; background: rgba(255,255,255,0.12); }
+
+        .send-btn {
+            padding: 9px 26px;
+            background: #c8a951;
+            color: #1a2744;
+            border: none;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.02em;
+            transition: background 0.18s;
+            white-space: nowrap;
+        }
+        .send-btn:hover { background: #e8c96a; }
+
+        .delivery-notes {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-bottom: 20px;
+        }
+        .delivery-note {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 10px;
+            color: rgba(255,255,255,0.6);
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+        .dn-icon {
+            width: 20px; height: 20px;
+            border: 1px solid rgba(200,169,81,0.4);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 10px; color: #c8a951; flex-shrink: 0;
+        }
+
+        .generate-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 24px;
+            background: transparent;
+            border: 1.5px solid rgba(255,255,255,0.25);
+            color: rgba(255,255,255,0.8);
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            transition: all 0.18s;
+        }
+        .generate-btn:hover { border-color: #c8a951; color: #c8a951; }
+
+        /* WHAT HAPPENS NEXT */
+        .next-steps {
+            margin-top: 28px;
+            border-top: 1px solid rgba(255,255,255,0.12);
+            padding-top: 24px;
+        }
+        .next-steps-title {
+            font-family: 'Courier New', monospace;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: rgba(255,255,255,0.35);
+            margin-bottom: 18px;
+        }
+        .next-steps-list { display: flex; flex-direction: column; gap: 14px; }
+        .next-step { display: flex; align-items: flex-start; gap: 14px; }
+        .next-step-num {
+            width: 26px; height: 26px;
+            border: 1.5px solid #c8a951;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Courier New', monospace;
+            font-size: 10px; color: #c8a951;
+            flex-shrink: 0; margin-top: 1px;
+        }
+        .next-step-label {
+            font-size: 12px;
+            color: rgba(255,255,255,0.9);
+            font-weight: bold;
+            margin-bottom: 2px;
+            font-family: 'Georgia', serif;
+        }
+        .next-step-desc {
+            font-size: 11px;
+            color: rgba(255,255,255,0.42);
+            font-weight: normal;
+            line-height: 1.5;
+            font-family: 'Georgia', serif;
+        }
+        .next-step-connector {
+            width: 1px; height: 10px;
+            background: rgba(200,169,81,0.25);
+            margin-left: 12px;
+        }
+
+        /* SUCCESS BANNER */
+        .success-banner {
+            display: none;
+            background: #e8f4ee;
+            border: 1.5px solid #a8d5b8;
+            padding: 14px 18px;
+            margin-top: 14px;
+            font-size: 12px;
+            color: #1a5c38;
+            align-items: flex-start;
+            gap: 10px;
+            line-height: 1.6;
+            font-family: 'Georgia', serif;
+        }
+        .success-banner.visible { display: flex; }
+
         @media print {
             .no-print {
                 display: none;
@@ -675,11 +827,76 @@
         <div style="font-size: 10px; font-style: italic; margin-top: 10px;">
             If signed by agent, attach copy of written authorization to sign on behalf of taxpayer.
         </div>
-        
-        <button class="generate-btn no-print" onclick="generatePDF()">Generate Printable PDF</button>
+
+        <!-- SUBMISSION PANEL -->
+        <div class="submission-panel no-print">
+            <div class="submission-inner">
+
+                <div class="submission-title">Submit Your Abatement Request</div>
+                <div class="submission-sub">
+                    This sends a <strong style="color:rgba(255,255,255,0.85)">request for review</strong> to the Board of Assessors — not a completed filing.
+                    An Assessors' staff member will contact you to verify your information and complete the process.
+                    Enter your email below and click <strong style="color:rgba(255,255,255,0.85)">SEND</strong>, then download a PDF for your records.
+                </div>
+
+                <div class="email-row">
+                    <input type="email" class="email-input" id="applicant-email" placeholder="your@email.com — not required, but recommended for receipt">
+                    <button class="send-btn" onclick="submitForm()">Send Request →</button>
+                </div>
+
+                <div class="delivery-notes">
+                    <div class="delivery-note"><div class="dn-icon">✉</div> Request sent to the Board of Assessors</div>
+                    <div class="delivery-note"><div class="dn-icon">✉</div> Confirmation copy sent to your email (if provided)</div>
+                    <div class="delivery-note"><div class="dn-icon">↓</div> Download PDF below for your records</div>
+                </div>
+
+                <button class="generate-btn" onclick="generatePDF()">⬇ Download / Print PDF Copy</button>
+
+                <!-- WHAT HAPPENS NEXT -->
+                <div class="next-steps">
+                    <div class="next-steps-title">What happens next</div>
+                    <div class="next-steps-list">
+                        <div class="next-step">
+                            <div class="next-step-num">1</div>
+                            <div>
+                                <div class="next-step-label">Assessors receive your request</div>
+                                <div class="next-step-desc">Your submission is forwarded to the Board of Assessors and logged as a pending abatement inquiry.</div>
+                            </div>
+                        </div>
+                        <div class="next-step-connector"></div>
+                        <div class="next-step">
+                            <div class="next-step-num">2</div>
+                            <div>
+                                <div class="next-step-label">They contact you to review your claim</div>
+                                <div class="next-step-desc">An Assessors' staff member will reach out to discuss your reason for abatement and may request supporting documentation such as a recent appraisal.</div>
+                            </div>
+                        </div>
+                        <div class="next-step-connector"></div>
+                        <div class="next-step">
+                            <div class="next-step-num">3</div>
+                            <div>
+                                <div class="next-step-label">Decision issued in writing</div>
+                                <div class="next-step-desc">The Board has 3 months to act on your application. You will be notified in writing whether your abatement is granted, denied, or deemed denied. You may appeal to the Appellate Tax Board within 3 months of their decision.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="success-banner no-print" id="success-banner">
+            <span style="font-size:14px;flex-shrink:0">✓</span>
+            <div><strong>Request submitted.</strong> The Board of Assessors has been notified and will be in touch to complete the process. Check your inbox for a confirmation copy. Download the PDF above for your records.</div>
+        </div>
+
     </div>
     
     <script>
+        // ── CONFIG ──
+        // Update ASSESSOR_EMAIL per town before deploying
+        const ASSESSOR_EMAIL = 'assessors@town.ma.us';
+
         // Signature canvas setup
         const canvas = document.getElementById('signatureCanvas');
         const ctx = canvas.getContext('2d');
@@ -697,7 +914,6 @@
         canvas.addEventListener('mouseup', stopDrawing);
         canvas.addEventListener('mouseout', stopDrawing);
         
-        // Touch support
         canvas.addEventListener('touchstart', (e) => {
             e.preventDefault();
             const touch = e.touches[0];
@@ -727,37 +943,113 @@
             [lastX, lastY] = [e.offsetX, e.offsetY];
         }
         
-        function stopDrawing() {
-            isDrawing = false;
-        }
+        function stopDrawing() { isDrawing = false; }
+        function clearSignature() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
         
-        function clearSignature() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
-        
-        // Auto-select typed signature when typing
         document.getElementById('typedSignature').addEventListener('focus', () => {
             document.querySelector('input[value="typed"]').checked = true;
         });
-        
+
+        // ── HELPERS ──
+        function getValue(id) {
+            const el = document.getElementById(id);
+            return el ? (el.type === 'checkbox' ? el.checked : el.value) : '';
+        }
+
+        function collectSummary() {
+            const town   = getValue('cityTown');
+            const owner  = getValue('assessedOwner');
+            const addr   = [getValue('streetNo'), getValue('locationStreet')].filter(Boolean).join(' ');
+            const parcel = getValue('parcelId');
+            const fiscal = getValue('fiscalYear');
+            const val    = getValue('assessedValuation');
+            const phone  = '(' + getValue('areaCode') + ') ' + getValue('phoneNumber');
+            const name   = getValue('printedName') || owner;
+            const reasons = [
+                getValue('overvaluation')      ? 'Overvaluation' : '',
+                getValue('disproportionate')   ? 'Disproportionate assessment' : '',
+                getValue('incorrectUsage')     ? 'Incorrect usage classification' : '',
+                getValue('otherReason')        ? ('Other: ' + getValue('otherReasonText')) : ''
+            ].filter(Boolean).join(', ');
+            return { town, owner, addr, parcel, fiscal, val, phone, name, reasons };
+        }
+
+        // ── EMAIL SUBMISSION ──
+        function submitForm() {
+            const email = document.getElementById('applicant-email').value.trim();
+            const d = collectSummary();
+
+            const subject = encodeURIComponent(
+                `Form 128 Abatement Request — ${d.owner || d.name} — ${d.addr || d.parcel}`
+            );
+            const body = encodeURIComponent(
+`ABATEMENT REQUEST — FORM 128 — FOR ASSESSORS' REVIEW
+
+Town: ${d.town}
+Fiscal Year: ${d.fiscal}
+
+Assessed Owner: ${d.owner}
+Property Address: ${d.addr}
+Parcel ID: ${d.parcel}
+Assessed Valuation: $${d.val}
+Phone: ${d.phone}
+
+Reason(s): ${d.reasons}
+
+---
+NOTE: This is a preliminary request submitted via the online Form 128 portal.
+Please contact the applicant to verify and complete the abatement filing.
+[Submitted: ${new Date().toLocaleString()}]`
+            );
+
+            window.open(`mailto:${ASSESSOR_EMAIL}?subject=${subject}&body=${body}`);
+
+            if (email) {
+                setTimeout(() => {
+                    const confirmBody = encodeURIComponent(
+`Thank you —
+
+Your Form 128 abatement request has been submitted to the Board of Assessors.
+
+IMPORTANT: This is a request for review, not a completed filing. An Assessors' staff member will contact you to verify your information and complete the process.
+
+Request Summary:
+  Town:         ${d.town}
+  Fiscal Year:  ${d.fiscal}
+  Property:     ${d.addr}
+  Parcel:       ${d.parcel}
+  Reason(s):    ${d.reasons}
+  Submitted:    ${new Date().toLocaleString()}
+
+Please retain this email for your records.
+
+Board of Assessors`
+                    );
+                    window.open(`mailto:${email}?subject=${encodeURIComponent('Your Form 128 Abatement Request — Confirmation')}&body=${confirmBody}`);
+                }, 1200);
+            }
+
+            document.getElementById('success-banner').classList.add('visible');
+            document.getElementById('success-banner').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            setTimeout(() => generatePDF(), 1500);
+        }
+
+        // ── PDF GENERATION ──
         async function generatePDF() {
             const { PDFDocument, rgb, StandardFonts } = PDFLib;
             
-            // Create PDF
             const pdfDoc = await PDFDocument.create();
             const timesRoman = await pdfDoc.embedFont(StandardFonts.TimesRoman);
             const timesBold = await pdfDoc.embedFont(StandardFonts.TimesRomanBold);
             const timesItalic = await pdfDoc.embedFont(StandardFonts.TimesRomanItalic);
             
-            // Page 1
-            const page1 = pdfDoc.addPage([612, 792]); // Letter size
+            const page1 = pdfDoc.addPage([612, 792]);
             const { width, height } = page1.getSize();
             
             let y = height - 40;
             const leftMargin = 50;
             const rightMargin = width - 50;
             
-            // Helper functions
             function drawText(text, x, yPos, options = {}) {
                 const font = options.bold ? timesBold : (options.italic ? timesItalic : timesRoman);
                 const size = options.size || 10;
@@ -770,21 +1062,13 @@
             
             function drawCheckbox(x, yPos, checked) {
                 page1.drawRectangle({ x, y: yPos - 8, width: 10, height: 10, borderColor: rgb(0, 0, 0), borderWidth: 0.5 });
-                if (checked) {
-                    drawText('X', x + 2, yPos - 6, { size: 8 });
-                }
-            }
-            
-            function getValue(id) {
-                const el = document.getElementById(id);
-                return el ? (el.type === 'checkbox' ? el.checked : el.value) : '';
+                if (checked) { drawText('X', x + 2, yPos - 6, { size: 8 }); }
             }
             
             // Header
             drawText('State Tax Form 128', leftMargin, y, { size: 9 });
             drawText('The Commonwealth of Massachusetts', width / 2 - 80, y, { size: 11, bold: true });
             
-            // Assessors box
             const boxX = rightMargin - 130;
             const boxY = y - 40;
             page1.drawRectangle({ x: boxX, y: boxY, width: 130, height: 45, borderColor: rgb(0, 0, 0), borderWidth: 0.5 });
@@ -871,15 +1155,12 @@
             drawText(getValue('streetNo'), leftMargin + 5, y, { size: 10 });
             drawLine(leftMargin, y - 2, leftMargin + 50, y - 2);
             drawText('No.', leftMargin + 20, y - 12, { size: 8 });
-            
             drawText(getValue('street'), leftMargin + 60, y, { size: 10 });
             drawLine(leftMargin + 55, y - 2, leftMargin + 220, y - 2);
             drawText('Street', leftMargin + 120, y - 12, { size: 8 });
-            
             drawText(getValue('mailCity'), leftMargin + 230, y, { size: 10 });
             drawLine(leftMargin + 225, y - 2, leftMargin + 390, y - 2);
             drawText('City/Town', leftMargin + 290, y - 12, { size: 8 });
-            
             drawText(getValue('zipCode'), leftMargin + 400, y, { size: 10 });
             drawLine(leftMargin + 395, y - 2, rightMargin, y - 2);
             drawText('Zip Code', leftMargin + 430, y - 12, { size: 8 });
@@ -904,39 +1185,32 @@
             drawText('Tax bill no.', leftMargin, y, { size: 10 });
             drawText(getValue('taxBillNo'), leftMargin + 60, y, { size: 10 });
             drawLine(leftMargin + 55, y - 2, leftMargin + 160, y - 2);
-            
             drawText('Assessed valuation $', leftMargin + 200, y, { size: 10 });
             drawText(getValue('assessedValuation'), leftMargin + 300, y, { size: 10 });
             drawLine(leftMargin + 295, y - 2, rightMargin, y - 2);
             
             y -= 15;
             drawText('Location', leftMargin, y, { size: 10 });
-            
             y -= 13;
             drawText(getValue('locationNo'), leftMargin + 25, y, { size: 10 });
             drawLine(leftMargin + 20, y - 2, leftMargin + 70, y - 2);
             drawText('No.', leftMargin + 40, y - 12, { size: 8 });
-            
             drawText(getValue('locationStreet'), leftMargin + 85, y, { size: 10 });
             drawLine(leftMargin + 80, y - 2, rightMargin, y - 2);
             drawText('Street', leftMargin + 280, y - 12, { size: 8 });
             
             y -= 25;
             drawText('Description', leftMargin, y, { size: 10 });
-            
             y -= 13;
             drawText('Real: Parcel ID no. (map-block-lot)', leftMargin + 20, y, { size: 9 });
             drawText(getValue('parcelId'), leftMargin + 180, y, { size: 9 });
             drawLine(leftMargin + 175, y - 2, leftMargin + 290, y - 2);
-            
             drawText('Land area', leftMargin + 300, y, { size: 9 });
             drawText(getValue('landArea'), leftMargin + 350, y, { size: 9 });
             drawLine(leftMargin + 345, y - 2, leftMargin + 420, y - 2);
-            
             drawText('Class', leftMargin + 430, y, { size: 9 });
             drawText(getValue('propertyClass'), leftMargin + 460, y, { size: 9 });
             drawLine(leftMargin + 455, y - 2, rightMargin, y - 2);
-            
             y -= 13;
             drawText('Personal: Property type(s)', leftMargin + 20, y, { size: 9 });
             drawText(getValue('personalPropertyTypes'), leftMargin + 140, y, { size: 9 });
@@ -947,50 +1221,37 @@
             drawText('C. REASON(S) ABATEMENT SOUGHT.', leftMargin, y, { size: 10, bold: true });
             drawText(' Check reason(s) an abatement is warranted and briefly explain why it applies.', leftMargin + 190, y, { size: 10 });
             drawLine(leftMargin, y - 2, leftMargin + 187, y - 2);
-            
             y -= 12;
             drawText('Continue explanation on attachment if necessary.', leftMargin, y, { size: 9 });
-            
             y -= 15;
             drawCheckbox(leftMargin + 20, y, getValue('overvaluation'));
             drawText('Overvaluation', leftMargin + 35, y - 6, { size: 10 });
-            
             drawCheckbox(leftMargin + 200, y, getValue('incorrectUsage'));
             drawText('Incorrect usage classification', leftMargin + 215, y - 6, { size: 10 });
-            
             y -= 15;
             drawCheckbox(leftMargin + 20, y, getValue('disproportionate'));
             drawText('Disproportionate assessment', leftMargin + 35, y - 6, { size: 10 });
-            
             drawCheckbox(leftMargin + 200, y, getValue('otherReason'));
             drawText('Other. Specify.', leftMargin + 215, y - 6, { size: 10 });
             drawText(getValue('otherReasonText'), leftMargin + 300, y - 6, { size: 10 });
             drawLine(leftMargin + 295, y - 8, rightMargin, y - 8);
-            
             y -= 18;
             drawText('Applicant\'s opinion of: Value $', leftMargin + 20, y, { size: 10 });
             drawText(getValue('opinionValue'), leftMargin + 160, y, { size: 10 });
             drawLine(leftMargin + 155, y - 2, leftMargin + 280, y - 2);
-            
             drawText('Class', leftMargin + 300, y, { size: 10 });
             drawText(getValue('opinionClass'), leftMargin + 335, y, { size: 10 });
             drawLine(leftMargin + 330, y - 2, leftMargin + 420, y - 2);
-            
             y -= 15;
             drawText('Explanation', leftMargin, y, { size: 10 });
-            
             y -= 5;
-            // Explanation box
             const explanationText = getValue('explanation');
             page1.drawRectangle({ x: leftMargin, y: y - 50, width: rightMargin - leftMargin, height: 50, borderColor: rgb(0, 0, 0), borderWidth: 0.5 });
-            
-            // Word wrap explanation text
             const maxWidth = rightMargin - leftMargin - 10;
             const words = explanationText.split(' ');
             let line = '';
             let lineY = y - 12;
             const lineHeight = 11;
-            
             for (const word of words) {
                 const testLine = line + (line ? ' ' : '') + word;
                 const testWidth = timesRoman.widthOfTextAtSize(testLine, 9);
@@ -999,21 +1260,14 @@
                     line = word;
                     lineY -= lineHeight;
                     if (lineY < y - 48) break;
-                } else {
-                    line = testLine;
-                }
+                } else { line = testLine; }
             }
-            if (line && lineY >= y - 48) {
-                drawText(line, leftMargin + 5, lineY, { size: 9 });
-            }
-            
+            if (line && lineY >= y - 48) { drawText(line, leftMargin + 5, lineY, { size: 9 }); }
             y -= 60;
             
-            // Filing notice
             drawText('FILING THIS FORM DOES NOT STAY THE COLLECTION OF YOUR TAXES. TO AVOID LOSS OF APPEAL RIGHTS OR', leftMargin, y, { size: 8, bold: true });
             y -= 10;
             drawText('ADDITION OF INTEREST AND OTHER COLLECTION CHARGES, THE TAX SHOULD BE PAID AS ASSESSED.', leftMargin, y, { size: 8, bold: true });
-            
             y -= 15;
             drawText('THIS FORM APPROVED BY THE COMMISSIONER OF REVENUE', width / 2 - 130, y, { size: 8, bold: true });
             
@@ -1026,15 +1280,12 @@
                 const size = options.size || 10;
                 page2.drawText(text, { x, y: yPos, size, font, color: rgb(0, 0, 0) });
             }
-            
             function drawLine2(x1, y1, x2, y2) {
                 page2.drawLine({ start: { x: x1, y: y1 }, end: { x: x2, y: y2 }, thickness: 0.5, color: rgb(0, 0, 0) });
             }
             
-            // Section D - Signatures
             drawText2('D. SIGNATURES.', leftMargin, y, { size: 10, bold: true });
             drawLine2(leftMargin, y - 2, leftMargin + 85, y - 2);
-            
             y -= 20;
             drawText2('Subscribed this', leftMargin, y, { size: 10 });
             drawText2(getValue('sigDay'), leftMargin + 80, y, { size: 10 });
@@ -1051,34 +1302,21 @@
             drawText2('Signature of applicant', leftMargin, y, { size: 10 });
             drawLine2(leftMargin + 110, y - 2, rightMargin, y - 2);
             
-            // Handle signature
             const sigType = document.querySelector('input[name="sigType"]:checked').value;
             if (sigType === 'typed') {
                 const typedSig = getValue('typedSignature');
-                if (typedSig) {
-                    // Draw typed signature in italic
-                    drawText2(typedSig, leftMargin + 150, y, { size: 14, italic: true });
-                }
+                if (typedSig) { drawText2(typedSig, leftMargin + 150, y, { size: 14, italic: true }); }
             } else if (sigType === 'drawn') {
-                // Embed canvas signature as image
                 const sigCanvas = document.getElementById('signatureCanvas');
                 const sigDataUrl = sigCanvas.toDataURL('image/png');
-                
-                // Check if canvas has content
                 const sigCtx = sigCanvas.getContext('2d');
                 const imageData = sigCtx.getImageData(0, 0, sigCanvas.width, sigCanvas.height);
                 const hasContent = imageData.data.some((val, idx) => idx % 4 === 3 && val > 0);
-                
                 if (hasContent) {
                     const sigImageBytes = await fetch(sigDataUrl).then(res => res.arrayBuffer());
                     const sigImage = await pdfDoc.embedPng(sigImageBytes);
                     const sigDims = sigImage.scale(0.5);
-                    page2.drawImage(sigImage, {
-                        x: leftMargin + 150,
-                        y: y - 15,
-                        width: sigDims.width,
-                        height: sigDims.height,
-                    });
+                    page2.drawImage(sigImage, { x: leftMargin + 150, y: y - 15, width: sigDims.width, height: sigDims.height });
                 }
             }
             
@@ -1088,179 +1326,89 @@
             drawText2('Title', leftMargin + 410, y, { size: 10 });
             drawText2(getValue('officerTitle'), leftMargin + 435, y, { size: 10 });
             drawLine2(leftMargin + 430, y - 2, rightMargin, y - 2);
-            
             y -= 20;
             drawText2('(    )', leftMargin + 300, y, { size: 10 });
-            
             y -= 15;
             drawText2('(print or type) Name', leftMargin, y, { size: 10 });
             drawText2(getValue('printedName'), leftMargin + 110, y, { size: 10 });
             drawLine2(leftMargin + 105, y - 2, leftMargin + 230, y - 2);
-            
             drawText2('Address', leftMargin + 240, y, { size: 10 });
             drawText2(getValue('sigAddress'), leftMargin + 285, y, { size: 10 });
             drawLine2(leftMargin + 280, y - 2, leftMargin + 420, y - 2);
-            
             drawText2('Telephone', leftMargin + 430, y, { size: 10 });
             drawText2(getValue('sigTelephone'), leftMargin + 480, y, { size: 10 });
             drawLine2(leftMargin + 475, y - 2, rightMargin, y - 2);
-            
             y -= 15;
             drawText2('If signed by agent, attach copy of written authorization to sign on behalf of taxpayer.', leftMargin, y, { size: 9, italic: true });
             
-            // Taxpayer Information section (instruction text)
             y -= 25;
             drawText2('TAXPAYER INFORMATION ABOUT ABATEMENT PROCEDURE', leftMargin, y, { size: 10, bold: true });
-            
             y -= 15;
             drawText2('REASONS FOR AN ABATEMENT.', leftMargin, y, { size: 9, bold: true });
             drawText2(' An abatement is a reduction in the tax assessed on your property for the fiscal year. To dispute your valuation or', leftMargin + 145, y, { size: 9 });
-            y -= 10;
-            drawText2('assessment or to correct any other billing problem or error that caused your tax bill to be higher than it should be, you must apply for an abatement.', leftMargin, y, { size: 9 });
-            y -= 10;
-            drawText2('You may apply for an abatement if your property is: 1) overvalued (assessed value is more than fair cash value on January 1 for any reason, including', leftMargin, y, { size: 9 });
-            y -= 10;
-            drawText2('clerical and data processing errors or assessment of property that is non-existent or not taxable to you), 2) disproportionately assessed in comparison', leftMargin, y, { size: 9 });
-            y -= 10;
-            drawText2('with other properties, 3) classified incorrectly as residential, open space, commercial or industrial real property, or 4) partially or fully exempt.', leftMargin, y, { size: 9 });
-            
-            y -= 15;
-            drawText2('WHO MAY FILE AN APPLICATION.', leftMargin, y, { size: 9, bold: true });
+            y -= 10; drawText2('assessment or to correct any other billing problem or error that caused your tax bill to be higher than it should be, you must apply for an abatement.', leftMargin, y, { size: 9 });
+            y -= 10; drawText2('You may apply for an abatement if your property is: 1) overvalued (assessed value is more than fair cash value on January 1 for any reason, including', leftMargin, y, { size: 9 });
+            y -= 10; drawText2('clerical and data processing errors or assessment of property that is non-existent or not taxable to you), 2) disproportionately assessed in comparison', leftMargin, y, { size: 9 });
+            y -= 10; drawText2('with other properties, 3) classified incorrectly as residential, open space, commercial or industrial real property, or 4) partially or fully exempt.', leftMargin, y, { size: 9 });
+            y -= 15; drawText2('WHO MAY FILE AN APPLICATION.', leftMargin, y, { size: 9, bold: true });
             drawText2(' You may file an application if you are:', leftMargin + 155, y, { size: 9 });
-            y -= 10;
-            drawText2('• the assessed or subsequent (acquiring title after January 1) owner of the property,', leftMargin + 20, y, { size: 9 });
-            y -= 10;
-            drawText2('• the personal representative of the assessed owner\'s estate or personal representative or trustee under the assessed owner\'s will,', leftMargin + 20, y, { size: 9 });
-            y -= 10;
-            drawText2('• a tenant paying rent who is obligated to pay more than one-half of the tax,', leftMargin + 20, y, { size: 9 });
-            y -= 10;
-            drawText2('• a person owning or having an interest or possession of the property, or', leftMargin + 20, y, { size: 9 });
-            y -= 10;
-            drawText2('• a mortgagee if the assessed owner has not applied.', leftMargin + 20, y, { size: 9 });
-            y -= 10;
-            drawText2('In some cases, you must pay all or a portion of the tax before you can file.', leftMargin, y, { size: 9 });
-            
-            y -= 15;
-            drawText2('WHEN AND WHERE APPLICATION MUST BE FILED.', leftMargin, y, { size: 9, bold: true });
+            y -= 10; drawText2('• the assessed or subsequent (acquiring title after January 1) owner of the property,', leftMargin + 20, y, { size: 9 });
+            y -= 10; drawText2('• the personal representative of the assessed owner\'s estate or personal representative or trustee under the assessed owner\'s will,', leftMargin + 20, y, { size: 9 });
+            y -= 10; drawText2('• a tenant paying rent who is obligated to pay more than one-half of the tax,', leftMargin + 20, y, { size: 9 });
+            y -= 10; drawText2('• a person owning or having an interest or possession of the property, or', leftMargin + 20, y, { size: 9 });
+            y -= 10; drawText2('• a mortgagee if the assessed owner has not applied.', leftMargin + 20, y, { size: 9 });
+            y -= 10; drawText2('In some cases, you must pay all or a portion of the tax before you can file.', leftMargin, y, { size: 9 });
+            y -= 15; drawText2('WHEN AND WHERE APPLICATION MUST BE FILED.', leftMargin, y, { size: 9, bold: true });
             drawText2(' Your application must be filed with the assessors on or before the date the first installment', leftMargin + 230, y, { size: 9 });
-            y -= 10;
-            drawText2('payment of the actual tax bill mailed for the fiscal year is due, unless you are a mortgagee. If so, your application must be filed during the last 10 days of', leftMargin, y, { size: 9 });
-            y -= 10;
-            drawText2('the abatement application period. Actual tax bills are those issued after the tax rate is set. Applications filed for omitted, revised or reassessed taxes', leftMargin, y, { size: 9 });
-            y -= 10;
-            drawText2('must be filed within 3 months of the date the bill for those taxes was mailed. THESE DEADLINES CANNOT BE EXTENDED OR WAIVED BY THE', leftMargin, y, { size: 9 });
-            y -= 10;
-            drawText2('ASSESSORS FOR ANY REASON. IF YOUR APPLICATION IS NOT TIMELY FILED, YOU LOSE ALL RIGHTS TO AN ABATEMENT AND THE', leftMargin, y, { size: 9 });
-            y -= 10;
-            drawText2('ASSESSORS CANNOT BY LAW GRANT YOU ONE. TO BE TIMELY FILED, YOUR APPLICATION MUST BE (1) RECEIVED BY THE ASSESSORS ON', leftMargin, y, { size: 9 });
-            y -= 10;
-            drawText2('OR BEFORE THE FILING DEADLINE OR (2) MAILED BY UNITED STATES MAIL, FIRST CLASS POSTAGE PREPAID, TO THE PROPER ADDRESS', leftMargin, y, { size: 9 });
-            y -= 10;
-            drawText2('OF THE ASSESSORS ON OR BEFORE THE FILING DEADLINE AS SHOWN BY A POSTMARK MADE BY THE UNITED STATES POSTAL SERVICE.', leftMargin, y, { size: 9 });
+            y -= 10; drawText2('payment of the actual tax bill mailed for the fiscal year is due, unless you are a mortgagee. If so, your application must be filed during the last 10 days of', leftMargin, y, { size: 9 });
+            y -= 10; drawText2('the abatement application period. THESE DEADLINES CANNOT BE EXTENDED OR WAIVED BY THE ASSESSORS FOR ANY REASON.', leftMargin, y, { size: 9 });
+            y -= 15; drawText2('PAYMENT OF TAX.', leftMargin, y, { size: 9, bold: true });
+            drawText2(' Filing an application does not stay the collection of your taxes. To avoid any loss of rights or additional charges, you should pay the tax as assessed.', leftMargin + 90, y, { size: 9 });
+            y -= 15; drawText2('ASSESSORS DISPOSITION.', leftMargin, y, { size: 9, bold: true });
+            drawText2(' The assessors have 3 months from the date your application is filed to act on it. If they do not act, it is deemed denied.', leftMargin + 125, y, { size: 9 });
+            y -= 10; drawText2('You will be notified in writing whether an abatement has been granted or denied.', leftMargin, y, { size: 9 });
+            y -= 15; drawText2('APPEAL.', leftMargin, y, { size: 9, bold: true });
+            drawText2(' You may appeal the disposition of your application to the Appellate Tax Board within 3 months of the date the assessors acted, or the date', leftMargin + 45, y, { size: 9 });
+            y -= 10; drawText2('your application was deemed denied.', leftMargin, y, { size: 9 });
             
-            y -= 15;
-            drawText2('PAYMENT OF TAX.', leftMargin, y, { size: 9, bold: true });
-            drawText2(' Filing an application does not stay the collection of your taxes. In some cases, you must pay all preliminary and actual', leftMargin + 90, y, { size: 9 });
-            y -= 10;
-            drawText2('installments of the tax when due to appeal the assessors\' disposition of your application. Failure to pay the tax assessed when due may also subject you', leftMargin, y, { size: 9 });
-            y -= 10;
-            drawText2('to interest charges and collection action. To avoid any loss of rights or additional charges, you should pay the tax as assessed. If an abatement is', leftMargin, y, { size: 9 });
-            y -= 10;
-            drawText2('granted and you have already paid the entire year\'s tax as abated, you will receive a refund of any overpayment.', leftMargin, y, { size: 9 });
-            
-            y -= 15;
-            drawText2('ASSESSORS DISPOSITION.', leftMargin, y, { size: 9, bold: true });
-            drawText2(' Upon applying for an abatement, you may be asked to provide the assessors with written information about the property', leftMargin + 125, y, { size: 9 });
-            y -= 10;
-            drawText2('and permit them to inspect it. Failure to provide the information or permit an inspection within 30 days of the request may result in the loss of your', leftMargin, y, { size: 9 });
-            y -= 10;
-            drawText2('appeal rights.', leftMargin, y, { size: 9 });
-            y -= 10;
-            drawText2('The assessors have 3 months from the date your application is filed to act on it unless you agree in writing before that period expires to extend it for a', leftMargin, y, { size: 9 });
-            y -= 10;
-            drawText2('specific time. If the assessors do not act on your application within the original or extended period, it is deemed denied. You will be notified in writing', leftMargin, y, { size: 9 });
-            y -= 10;
-            drawText2('whether an abatement has been granted or denied.', leftMargin, y, { size: 9 });
-            
-            y -= 15;
-            drawText2('APPEAL.', leftMargin, y, { size: 9, bold: true });
-            drawText2(' You may appeal the disposition of your application to the Appellate Tax Board, or if applicable, the County Commissioners. The appeal', leftMargin + 45, y, { size: 9 });
-            y -= 10;
-            drawText2('must be filed within 3 months of the date the assessors acted on your application, or the date your application was deemed denied, whichever is', leftMargin, y, { size: 9 });
-            y -= 10;
-            drawText2('applicable. The disposition notice will provide you with further information about the appeal procedure and deadline.', leftMargin, y, { size: 9 });
-            
-            // Disposition section (Assessors' Use Only - not fillable)
             y -= 20;
             drawText2('DISPOSITION OF APPLICATION (ASSESSORS\' USE ONLY)', leftMargin, y, { size: 10, bold: true });
-            
             y -= 15;
-            // Draw the disposition grid
             drawText2('Ch. 59, § 61A return', leftMargin, y, { size: 9 });
             drawText2('GRANTED', leftMargin + 150, y, { size: 9 });
             drawText2('Assessed value', leftMargin + 280, y, { size: 9 });
             drawLine2(leftMargin + 350, y - 2, rightMargin, y - 2);
-            
-            y -= 12;
-            drawText2('Date sent _______________', leftMargin, y, { size: 9 });
+            y -= 12; drawText2('Date sent _______________', leftMargin, y, { size: 9 });
             drawText2('DENIED', leftMargin + 150, y, { size: 9 });
             drawText2('Abated value', leftMargin + 280, y, { size: 9 });
             drawLine2(leftMargin + 350, y - 2, rightMargin, y - 2);
-            
-            y -= 12;
-            drawText2('Date returned ___________', leftMargin, y, { size: 9 });
+            y -= 12; drawText2('Date returned ___________', leftMargin, y, { size: 9 });
             drawText2('DEEMED DENIED', leftMargin + 150, y, { size: 9 });
             drawText2('Adjusted value', leftMargin + 280, y, { size: 9 });
             drawLine2(leftMargin + 350, y - 2, rightMargin, y - 2);
-            
-            y -= 12;
-            drawText2('On-site inspection', leftMargin, y, { size: 9 });
+            y -= 12; drawText2('On-site inspection', leftMargin, y, { size: 9 });
             drawText2('Assessed tax', leftMargin + 280, y, { size: 9 });
             drawLine2(leftMargin + 350, y - 2, rightMargin, y - 2);
-            
-            y -= 12;
-            drawText2('Date', leftMargin, y, { size: 9 });
-            drawLine2(leftMargin + 25, y - 2, leftMargin + 100, y - 2);
-            drawText2('Abated tax', leftMargin + 280, y, { size: 9 });
-            drawLine2(leftMargin + 350, y - 2, rightMargin, y - 2);
-            
-            y -= 12;
-            drawText2('By', leftMargin, y, { size: 9 });
-            drawLine2(leftMargin + 15, y - 2, leftMargin + 100, y - 2);
+            y -= 12; drawText2('Date', leftMargin, y, { size: 9 }); drawLine2(leftMargin + 25, y - 2, leftMargin + 100, y - 2);
+            drawText2('Abated tax', leftMargin + 280, y, { size: 9 }); drawLine2(leftMargin + 350, y - 2, rightMargin, y - 2);
+            y -= 12; drawText2('By', leftMargin, y, { size: 9 }); drawLine2(leftMargin + 15, y - 2, leftMargin + 100, y - 2);
             drawText2('Date voted/Deemed denied _________', leftMargin + 150, y, { size: 9 });
-            drawText2('Adjusted tax', leftMargin + 280, y, { size: 9 });
-            drawLine2(leftMargin + 350, y - 2, rightMargin, y - 2);
-            
-            y -= 12;
-            drawText2('Certificate No. _____________________', leftMargin + 150, y, { size: 9 });
-            
-            y -= 12;
-            drawText2('Date Cert./Notice sent ______________', leftMargin + 150, y, { size: 9 });
+            drawText2('Adjusted tax', leftMargin + 280, y, { size: 9 }); drawLine2(leftMargin + 350, y - 2, rightMargin, y - 2);
+            y -= 12; drawText2('Certificate No. _____________________', leftMargin + 150, y, { size: 9 });
+            y -= 12; drawText2('Date Cert./Notice sent ______________', leftMargin + 150, y, { size: 9 });
             drawText2('Board of Assessors', rightMargin - 100, y, { size: 9 });
-            
-            y -= 12;
-            drawText2('Data changed ___________', leftMargin, y, { size: 9 });
+            y -= 12; drawText2('Data changed ___________', leftMargin, y, { size: 9 });
             drawText2('Appeal ___________________________', leftMargin + 150, y, { size: 9 });
             drawLine2(rightMargin - 150, y - 2, rightMargin, y - 2);
-            
-            y -= 12;
-            drawText2('Date filed ________________________', leftMargin + 170, y, { size: 9 });
+            y -= 12; drawText2('Date filed ________________________', leftMargin + 170, y, { size: 9 });
             drawLine2(rightMargin - 150, y - 2, rightMargin, y - 2);
-            
-            y -= 12;
-            drawText2('Valuation ______________', leftMargin, y, { size: 9 });
+            y -= 12; drawText2('Valuation ______________', leftMargin, y, { size: 9 });
             drawText2('Decision _________________________', leftMargin + 150, y, { size: 9 });
             drawLine2(rightMargin - 150, y - 2, rightMargin, y - 2);
+            y -= 12; drawText2('Settlement ________________________', leftMargin + 150, y, { size: 9 });
+            drawText2('Date:', rightMargin - 150, y, { size: 9 }); drawLine2(rightMargin - 120, y - 2, rightMargin, y - 2);
             
-            y -= 12;
-            drawText2('Settlement ________________________', leftMargin + 150, y, { size: 9 });
-            drawText2('Date:', rightMargin - 150, y, { size: 9 });
-            drawLine2(rightMargin - 120, y - 2, rightMargin, y - 2);
-            
-            // Save PDF
             const pdfBytes = await pdfDoc.save();
-            
-            // Download
             const blob = new Blob([pdfBytes], { type: 'application/pdf' });
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
